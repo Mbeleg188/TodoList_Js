@@ -1,0 +1,13 @@
+@import url(../base/variables.css);
+
+.progress{
+    margin-block: var(--space-4) var(--space-7);
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    
+}
+progress{
+    margin-inline: 1rem;
+    width: 100%;
+}

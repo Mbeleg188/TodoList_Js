@@ -1,0 +1,82 @@
+@import url(./base/variables.css);
+@import url(./base/reset.css);
+@import url(./layouts/header.css);
+@import url(./layouts/main.css);
+@import url(./components/logo.css);
+@import url(./components/search.css);
+@import url(./components/button.css);
+@import url(./components/sidebar.css);
+@import url(./components/tabs.css);
+@import url(./components/task.css);
+@import url(./components/progress.css);
+@import url(./components/bottom-nav.css);
+@import url(./components/modal.css);
+@import url(./components/field.css);
+@import url(./components/switch.css);
+
+
+/* STYLE GENERAUX */
+body{
+    background: var(--color-bg);
+    font-family: var(--font-family-base);
+    line-height: var(--leading-normal);
+    color: var(--color-text);
+    
+}
+svg{
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+input, select{
+    min-height: var(--tap-target);
+    padding: var(--space-2);
+    font-size: var(--text-md);
+    font-weight: var(--font-weight-semibold);
+}
+input:focus-visible, select:focus-visible{
+    outline: 4px solid rgb(169, 169, 255);
+    
+}
+button:focus-visible, icon:focus-visible{
+    outline: 2px solid var(--color-text);
+    box-shadow: var(--shadow-focus);
+}
+
+.toolbar{
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: var(--space-3);
+}
+
+h1, h2, h3{
+    line-height: var(--leading-tight);
+    color: var(--color-text);
+    font-size: var(--text-lg);
+}
+h1{
+    margin-block: var(--space-4);
+}
+
+/* dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5); 
+    backdrop-filter: blur(4px); 
+} */
+
+@media (min-width: 768px) {
+    body {
+        display: flex;
+        flex-direction: row; /* Aligne l'aside et le contenu côte à côte */
+    }
+    h1{
+        font-size: var(--text-xl);
+    }
+}
+
+@media (min-width: 1024px) {
+    h1{
+        font-size: var(--text-2xl);
+    }
+}
+
+
+

@@ -1,0 +1,86 @@
+@import url("../base/variables.css");
+
+.modal{
+     /* 1. Réinitialisation des blocages du navigateur par la balise dialog et l'attribut shoModal */
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    background: var(--color-surface);
+    border: none;
+    border-top-left-radius: var(--radius-xl);
+    border-top-right-radius: var(--radius-xl);
+    box-shadow: var(--shadow-modal);
+
+}
+
+.modal::backdrop {
+    background-color: rgba(17, 24, 39, 0.5); /* Votre couleur */
+    -webkit-backdrop-filter: blur(5px); /* Pour Safari */
+}
+
+body:has(#sidebar:popover-open)::before{
+    content: "";
+    position: fixed;
+    inset : 0;
+    z-index: 999;
+    pointer-events: auto;
+}
+
+.modal__body{
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-4);
+    padding: var(--space-5);
+}
+.modal__header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.modal__title{
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+}
+.modal__form{
+    display: flex;
+    flex-direction: column;
+    row-gap: var(--space-3);
+}
+.modal__error{
+    color: var(--color-danger-strong);
+}
+.modal__actions{
+    display: flex;
+    justify-content: flex-end;
+    column-gap: var(--space-3);
+}
+
+
+.modal--confirm .modal__body{
+
+    row-gap: var(--space-4);
+}
+.modal__text{
+    color: var(--color-text-muted);
+}
+
+
+@media (min-width: 768px) {
+    .modal{
+        inset: 0;
+        margin: auto;
+        width: 450px;
+        height: 410px;
+        border-radius: var(--radius-xl);
+    }
+    .modal--confirm{
+        height: 190px;
+    }
+    .modal--settings{
+        height: 270px;
+    }
+    
+}

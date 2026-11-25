@@ -1,0 +1,24 @@
+@import url(../base/variables.css);
+.logo{
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-1) ;
+}
+.logo__icon{
+    margin-right: var(--space-3);
+}
+.logo__title{
+    color: var(--color-text);
+    font-size: var( --text-xl);
+    font-weight: bold;
+    letter-spacing: 0.1rem;
+}
+
+@media (min-width : 768px){
+    
+}
+@media (min-width : 1024px){
+    .logo__title{
+
+    }
+}

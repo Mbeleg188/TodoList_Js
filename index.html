@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0", viewport-fit=cover">
+
+    <title>Taskflow</title>
+    <link rel="icon" href="./assets/icons/taskflow-icon.svg">
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/app.js" type="module"></script>
+
+</head>
+<body>
+    
+
+    <!-- Barre d'en haut qui présentel'icone et le nom de la marque ... -->
+    <header class="topbar">
+        <div class="logo">
+            <img class="logo__icon" src="./assets/icons/taskflow-icon.svg" alt="" width="26" height="26">
+            <span class="logo__title">TaskFlow</span>
+        </div>
+        <button class="icon-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar" popovertarget="sidebar" data-action="toggle-sidebar">
+            <svg class="icon" width="20" height="20" aria-hidden="true"><use href="./assets/icons/menu.svg"/></svg>
+        </button>
+    </header>
+    
+
+    <!-- Sidebar de gauche -->
+    <aside class="sidebar" id="sidebar" popover="auto">
+        <div class="logo">
+            <img class="logo__icon" src="./assets/icons/taskflow-icon.svg" alt="" width="32" height="32">
+            <span class="logo__title">TaskFlow</span>
+        </div>
+
+        <nav class="sidebar__section" aria-label="Statut des tâches">
+            <ul class="sidebar__list">
+                <li>
+                    <button class="nav-item nav-item--active" type="button" aria-pressed="true" data-status="all">
+                        <div class="nav-item__label-group">
+                            <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/logs.svg"/></svg>
+                            <span class="nav-item__label">Toutes les tâches</span>
+                        </div>
+                        
+                        <span class="nav-item__count">4</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-item" type="button" aria-pressed="false" data-status="todo">
+                        <div class="nav-item__label-group">
+                            <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/clock-4.svg"/></svg>
+                            <span class="nav-item__label">À faire</span>
+                        </div>
+                        
+                        <span class="nav-item__count">2</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-item" type="button" aria-pressed="false" data-status="done">
+                        <div class="nav-item__label-group">
+                            <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/check.svg"/></svg>
+                            <span class="nav-item__label">Terminées</span>
+                        </div>
+                        
+                        <span class="nav-item__count">2</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+        <nav class="sidebar__section" aria-labelledby="categories-title">
+            <p class="sidebar__title" id="categories-title">CATEGORIES</p>
+            <ul class="sidebar__list">
+                <li>
+                    <button class="nav-item" type="button" aria-pressed="false" data-category="work">
+                        <div class="nav-item__label-group">
+                            <span class="nav-item__dot nav-item__dot--work" aria-hidden="true"></span>
+                            <span class="nav-item__label">Travail</span>
+                        </div>
+                        
+                        <span class="nav-item__count">1</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-item" type="button" aria-pressed="false" data-category="home">
+                        <div class="nav-item__label-group">
+                            <span class="nav-item__dot nav-item__dot--home" aria-hidden="true"></span>
+                            <span class="nav-item__label">Maison</span>
+                        </div>
+                        
+                        <span class="nav-item__count">1</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-item" type="button" aria-pressed="false" data-category="personal">
+                        <div class="nav-item__label-group">
+                            <span class="nav-item__dot nav-item__dot--personal" aria-hidden="true"></span>
+                            <span class="nav-item__label">Personnel</span>
+                        </div>
+                        <span class="nav-item__count">1</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar__footer">
+            <button class="nav-item" type="button" aria-controls="settings-modal" data-action="open-settings">
+                <div class="nav-item__label-group">
+                    <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/settings-2.svg"/></svg>
+                    <span class="nav-item__label">Paramètres</span>
+                </div>
+
+            </button>
+        </div> 
+    </aside>
+
+     <!-- Contenu principal -->
+    <main class="content">
+        <div class="toolbar">
+            <div class="search">
+                <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/search.svg"/></svg>
+                <input class="search__input" type="search" aria-label="Rechercher une tâche" placeholder="Rechercher une tâche...">
+            </div> 
+            <button class="btn btn--primary" type="button" aria-controls="task-modal" data-action="add">
+                <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/plus.svg"/></svg>
+                <span>Ajouter une tâche</span>
+            </button>
+        </div>
+
+        <h1>Toutes les tâches (4)</h1>
+
+        <div class="tabs" role="group" aria-label="Filtrer par statut">
+            <button class="tabs__tab tabs__tab--active" type="button" aria-pressed="true" data-status="all">Toutes</button>
+            <button class="tabs__tab" type="button" aria-pressed="false" data-status="todo">À faire</button>
+            <button class="tabs__tab" type="button" aria-pressed="false" data-status="done">Terminées</button>
+        </div>
+        
+        <ul class="task-list" id="task-list">
+            <li class="task" id="task">
+                <label class="task__title">
+                    <input class="task__check" type="checkbox">
+                    Moment de prière
+                </label>
+                <div class="task__meta">
+                    <span class="badge badge--personnel">Personnel</span>
+                    <time datetime="2026-11-30">
+                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/calendar.svg"/></svg>
+                        30 nov. 2026
+                    </time>
+                </div>
+                <div class="task__actions">
+                    <button class="icon-btn" type="button" aria-label="Modifier : Moment de prière" aria-controls="task-modal" data-action="edit">
+                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/pen.svg"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger" type="button" aria-label="Supprimer : Moment de prière" aria-controls="confirm-modal" data-action="delete">
+                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/trash.svg"/></svg>
+                    </button>
+                </div>
+            </li>
+            <li class="task">
+                <label class="task__title">
+                    <input class="task__check" type="checkbox">
+                    Apprendre React
+                </label>
+                <div class="task__meta">
+                    <span class="badge badge--travail">Travail</span>
+                    <time datetime="2026-10-30">
+                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/calendar.svg"/></svg>
+                        30 oct. 2026
+                    </time>
+                </div>
+                <div class="task__actions">
+                    <button class="icon-btn" type="button" aria-label="Modifier : Apprendre React" aria-controls="task-modal" data-action="edit">
+                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/pen.svg"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger" type="button" aria-label="Supprimer : Apprendre React" aria-controls="confirm-modal" data-action="delete">
+                         <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/trash.svg"/></svg>
+                    </button>
+                </div>
+            </li>
+            <li class="task">
+                <label class="task__title">
+                    <input class="task__check" type="checkbox">
+                    Lire une bible
+                </label>
+                <div class="task__meta">
+                    <span class="badge badge--maison">Maison</span>
+                    <time datetime="2026-11-10">
+                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/calendar.svg"/></svg>
+                        10 nov. 2026
+                    </time>
+                </div>
+                <div class="task__actions">
+                    <button class="icon-btn" type="button" aria-label="Modifier : Lire une bible" aria-controls="task-modal" data-action="edit">
+                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/pen.svg"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger" type="button" aria-label="Supprimer : Lire une bible" aria-controls="confirm-modal" data-action="delete">
+                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/trash.svg"/></svg>
+                    </button>
+                </div>
+            </li>
+            <li class="task">
+                <label class="task__title">
+                    <input class="task__check" type="checkbox">
+                    Jeûner
+                </label>
+                <div class="task__meta">
+                    <span class="badge badge--personal">Personnel</span>
+                    <time datetime="2026-11-10">
+                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/calendar.svg"/></svg>
+                        10 nov. 2026
+                    </time>
+                </div>
+                <div class="task__actions">
+                    <button class="icon-btn" type="button" aria-label="Modifier : Jeûner" aria-controls="task-modal" data-action="edit">
+                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/pen.svg"/></svg>
+                    </button>
+                    <button class="icon-btn icon-btn--danger" type="button" aria-label="Supprimer : Jeûner" aria-controls="confirm-modal" data-action="delete">
+                         <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/trash.svg"/></svg>
+                    </button>
+                </div>
+            </li>
+
+        </ul>
+
+        <div class="progress">
+            <p class="progress__text">2 tâches terminées sur 6</p>
+                <progress value="2" max="4">50 %</progress>
+            <p class="progress__percent">50 %</p> 
+        </div> 
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigation mobile">
+        <ul class="bottom-nav__list">
+            <li>
+                <button class="bottom-nav__item bottom-nav__item--active" type="button" aria-current="page">
+                    <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/logs.svg"/></svg>
+                    <span class="bottom-nav__label">Tâches</span>
+                </button>
+            </li>
+            <li>
+                <button class="bottom-nav__item" type="button" aria-expanded="false" aria-controls="sidebar" popovertarget="sidebar" data-action="toggle-sidebar">
+                    <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/grid-2x2.svg"/></svg>
+                    <span class="bottom-nav__label">Catégories</span>
+                </button>
+            </li>
+            <li>
+                <button class="bottom-nav__item" type="button" aria-controls="settings-modal" data-action="open-settings">
+                    <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/settings-2.svg"/></svg>
+                    <span class="bottom-nav__label">Paramètres</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Modale : ajouter / modifier une tâche -->
+    <dialog class="modal" id="task-modal" aria-labelledby="task-modal-title">
+        <div class="modal__body">
+            <div class="modal__header">
+                <h2 class="modal__title" id="task-modal-title">Ajouter une tâche</h2>
+                <button class="icon-btn" type="button" aria-label="Fermer la fenêtre" data-action="close">
+                    <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/x.svg"/></svg>
+                </button>
+            </div>
+            <form class="modal__form" id="modal-form" method="dialog" novalidate>
+                <div class="field">
+                    <label class="field__label" for="task-title">Titre *</label>
+                    <input class="field__input" id="task-title" name="title" type="text" placeholder="Ex : Faire les courses" required aria-describedby="task-title-error" autofocus>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="task-category">Catégorie</label>
+                    <select class="field__select" id="task-category" name="category">
+                        <option value="travail">Travail</option>
+                        <option value="maison">Maison</option>
+                        <option value="personnel">Personnel</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="task-date">Date d’échéance</label>
+                    <input class="field__input" id="task-date" name="date" value="2026-11-05" type="date">
+                </div>
+                <p class="modal__error" id="task-title-error" role="alert" hidden>Le titre est obligatoire.</p>
+                <div class="modal__actions">
+                    <button class="btn btn--secondary" type="button" data-action="close">Annuler</button>
+                    <button class="btn btn--primary" type="submit">Ajouter</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Modale : confirmation de suppression -->
+    <dialog class="modal modal--confirm" id="confirm-modal" aria-labelledby="confirm-title">
+        <div class="modal__body">
+            <h2 class="modal__title" id="confirm-title">Supprimer la tâche ?</h2>
+            <p class="modal__text">Cette action est irréversible.</p>
+            <div class="modal__actions">
+                <button class="btn btn--secondary" type="button" data-action="close">Annuler</button>
+                <button class="btn btn--danger" type="button" data-action="confirm-delete">Supprimer</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Modale : paramètres -->
+    <dialog class="modal modal--settings" id="settings-modal" aria-labelledby="settings-title">
+        <div class="modal__body">
+            <div class="modal__header">
+                <h2 class="modal__title" id="settings-title">Paramètres</h2>
+                <button class="icon-btn" type="button" aria-label="Fermer la fenêtre" data-action="close">
+                    <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/x.svg"/></svg>
+                </button>
+            </div>
+            <label class="switch">
+                <span class="switch__label">Demander une confirmation avant de supprimer</span>
+                <input class="switch__input" type="checkbox" role="switch" checked>
+                <!-- On ajoute cette glissière visuelle juste après l'input -->
+                <span class="switch__track"></span>
+            </label>
+            <button class="btn btn--secondary" type="button">Réinitialiser les tâches d'exemple</button>
+            <button class="btn btn--primary" type="button" data-action="close">Fermer</button>
+        </div>
+    </dialog>
+    
+</body>
+</html>
+
+
+

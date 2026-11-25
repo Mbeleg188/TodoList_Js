@@ -1,0 +1,6 @@
+@import url(../base/variables.css);
+
+.tabs{
+    display: flex;
+    gap: var(--space-2);
+}
