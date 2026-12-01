@@ -16,6 +16,10 @@
     width: 1.2rem;
     height: 1.2rem;
 }
+.task__title:has(.task__check:checked){
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+}
 .task__title{
     grid-column: 1;
     grid-row: 1;

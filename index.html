@@ -41,7 +41,7 @@
                             <span class="nav-item__label">Toutes les tâches</span>
                         </div>
                         
-                        <span class="nav-item__count">4</span>
+                        <span class="nav-item__count" data-count="all"></span>
                     </button>
                 </li>
                 <li>
@@ -51,7 +51,7 @@
                             <span class="nav-item__label">À faire</span>
                         </div>
                         
-                        <span class="nav-item__count">2</span>
+                        <span class="nav-item__count" data-count="todo"></span>
                     </button>
                 </li>
                 <li>
@@ -61,7 +61,7 @@
                             <span class="nav-item__label">Terminées</span>
                         </div>
                         
-                        <span class="nav-item__count">2</span>
+                        <span class="nav-item__count" data-count="done"></span>
                     </button>
                 </li>
             </ul>
@@ -126,7 +126,7 @@
             </button>
         </div>
 
-        <h1>Toutes les tâches (4)</h1>
+        <h1><span id="task-heading-label">Toutes les tâches</span> (<span data-count="all"></span>)</h1>
 
         <div class="tabs" role="group" aria-label="Filtrer par statut">
             <button class="tabs__tab tabs__tab--active" type="button" aria-pressed="true" data-status="all">Toutes</button>
@@ -135,7 +135,7 @@
         </div>
         
         <ul class="task-list" id="task-list">
-            <li class="task" id="task">
+            <!-- <li class="task" id="task">
                 <label class="task__title">
                     <input class="task__check" type="checkbox">
                     Moment de prière
@@ -155,77 +155,18 @@
                         <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/trash.svg"/></svg>
                     </button>
                 </div>
-            </li>
-            <li class="task">
-                <label class="task__title">
-                    <input class="task__check" type="checkbox">
-                    Apprendre React
-                </label>
-                <div class="task__meta">
-                    <span class="badge badge--travail">Travail</span>
-                    <time datetime="2026-10-30">
-                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/calendar.svg"/></svg>
-                        30 oct. 2026
-                    </time>
-                </div>
-                <div class="task__actions">
-                    <button class="icon-btn" type="button" aria-label="Modifier : Apprendre React" aria-controls="task-modal" data-action="edit">
-                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/pen.svg"/></svg>
-                    </button>
-                    <button class="icon-btn icon-btn--danger" type="button" aria-label="Supprimer : Apprendre React" aria-controls="confirm-modal" data-action="delete">
-                         <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/trash.svg"/></svg>
-                    </button>
-                </div>
-            </li>
-            <li class="task">
-                <label class="task__title">
-                    <input class="task__check" type="checkbox">
-                    Lire une bible
-                </label>
-                <div class="task__meta">
-                    <span class="badge badge--maison">Maison</span>
-                    <time datetime="2026-11-10">
-                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/calendar.svg"/></svg>
-                        10 nov. 2026
-                    </time>
-                </div>
-                <div class="task__actions">
-                    <button class="icon-btn" type="button" aria-label="Modifier : Lire une bible" aria-controls="task-modal" data-action="edit">
-                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/pen.svg"/></svg>
-                    </button>
-                    <button class="icon-btn icon-btn--danger" type="button" aria-label="Supprimer : Lire une bible" aria-controls="confirm-modal" data-action="delete">
-                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/trash.svg"/></svg>
-                    </button>
-                </div>
-            </li>
-            <li class="task">
-                <label class="task__title">
-                    <input class="task__check" type="checkbox">
-                    Jeûner
-                </label>
-                <div class="task__meta">
-                    <span class="badge badge--personal">Personnel</span>
-                    <time datetime="2026-11-10">
-                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/calendar.svg"/></svg>
-                        10 nov. 2026
-                    </time>
-                </div>
-                <div class="task__actions">
-                    <button class="icon-btn" type="button" aria-label="Modifier : Jeûner" aria-controls="task-modal" data-action="edit">
-                        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/pen.svg"/></svg>
-                    </button>
-                    <button class="icon-btn icon-btn--danger" type="button" aria-label="Supprimer : Jeûner" aria-controls="confirm-modal" data-action="delete">
-                         <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/trash.svg"/></svg>
-                    </button>
-                </div>
-            </li>
-
+            </li> -->
+            
         </ul>
 
         <div class="progress">
-            <p class="progress__text">2 tâches terminées sur 6</p>
-                <progress value="2" max="4">50 %</progress>
-            <p class="progress__percent">50 %</p> 
+            <p class="progress__text"> 
+                <span data-count="done"></span>
+                    tâches terminées sur 
+                <span data-count="all"></span>
+            </p>
+            <progress id="progress-bar" class="progress__bar" value="" max=""></progress>
+            <p id="progress-percent" class="progress__percent"></p> 
         </div> 
     </main>
 
@@ -311,7 +252,6 @@
             <label class="switch">
                 <span class="switch__label">Demander une confirmation avant de supprimer</span>
                 <input class="switch__input" type="checkbox" role="switch" checked>
-                <!-- On ajoute cette glissière visuelle juste après l'input -->
                 <span class="switch__track"></span>
             </label>
             <button class="btn btn--secondary" type="button">Réinitialiser les tâches d'exemple</button>

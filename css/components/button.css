@@ -32,14 +32,12 @@
     background: var(--color-surface-muted);
 }
 
-
-
 .tabs__tab--active{
-
+    background: var(--color-action);
+    color: var(--color-on-action);
+}
 .switch .btn--primary{
     align-self: self-end;
-}    background: var(--color-action);
-    color: var(--color-on-action);
     font-weight: var(--font-weight-medium);
     font-size: var(--text-md);
 }

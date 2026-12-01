@@ -1,0 +1,10 @@
+@import url(./base/variables.css);
+
+.task-list__div {
+    padding-block: var( --space-7);
+    padding-inline: var( --space-5);
+}
+.task-list__div p{
+    text-align: center;
+    color: var(--color-text-muted);
+}
