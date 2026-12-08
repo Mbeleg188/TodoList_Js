@@ -35,7 +35,7 @@
         <nav class="sidebar__section" aria-label="Statut des tâches">
             <ul class="sidebar__list">
                 <li>
-                    <button class="nav-item nav-item--active" type="button" aria-pressed="true" data-status="all">
+                    <button class="nav-item" type="button" aria-pressed="true" data-status="all" popovertarget="sidebar" popovertargetaction="hide">
                         <div class="nav-item__label-group">
                             <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/logs.svg"/></svg>
                             <span class="nav-item__label">Toutes les tâches</span>
@@ -45,7 +45,7 @@
                     </button>
                 </li>
                 <li>
-                    <button class="nav-item" type="button" aria-pressed="false" data-status="todo">
+                    <button class="nav-item" type="button" aria-pressed="false" data-status="todo" popovertarget="sidebar" popovertargetaction="hide">
                         <div class="nav-item__label-group">
                             <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/clock-4.svg"/></svg>
                             <span class="nav-item__label">À faire</span>
@@ -55,7 +55,7 @@
                     </button>
                 </li>
                 <li>
-                    <button class="nav-item" type="button" aria-pressed="false" data-status="done">
+                    <button class="nav-item" type="button" aria-pressed="false" data-status="done" popovertarget="sidebar" popovertargetaction="hide">
                         <div class="nav-item__label-group">
                             <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/check.svg"/></svg>
                             <span class="nav-item__label">Terminées</span>
@@ -68,35 +68,41 @@
         </nav>
 
         <nav class="sidebar__section" aria-labelledby="categories-title">
-            <p class="sidebar__title" id="categories-title">CATEGORIES</p>
+            <div class="slidebar__categories">
+                <p class="sidebar__title" id="categories-title">CATEGORIES</p>
+                <button class="icon-btn" type="button" aria-label="Fermer le filtre catégories" data-action="close">
+                    <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/x.svg"/></svg>
+                </button>
+            </div>
+            
             <ul class="sidebar__list">
                 <li>
-                    <button class="nav-item" type="button" aria-pressed="false" data-category="work">
+                    <button class="nav-item" type="button" aria-pressed="false" data-category="travail" popovertarget="sidebar" popovertargetaction="hide">
                         <div class="nav-item__label-group">
                             <span class="nav-item__dot nav-item__dot--work" aria-hidden="true"></span>
                             <span class="nav-item__label">Travail</span>
                         </div>
                         
-                        <span class="nav-item__count">1</span>
+                        <span class="nav-item__count" data-count="work"></span>
                     </button>
                 </li>
                 <li>
-                    <button class="nav-item" type="button" aria-pressed="false" data-category="home">
+                    <button class="nav-item" type="button" aria-pressed="false" data-category="maison" popovertarget="sidebar" popovertargetaction="hide">
                         <div class="nav-item__label-group">
                             <span class="nav-item__dot nav-item__dot--home" aria-hidden="true"></span>
                             <span class="nav-item__label">Maison</span>
                         </div>
                         
-                        <span class="nav-item__count">1</span>
+                        <span class="nav-item__count" data-count="home"></span>
                     </button>
                 </li>
                 <li>
-                    <button class="nav-item" type="button" aria-pressed="false" data-category="personal">
+                    <button class="nav-item" type="button" aria-pressed="false" data-category="personnel" popovertarget="sidebar" popovertargetaction="hide">
                         <div class="nav-item__label-group">
                             <span class="nav-item__dot nav-item__dot--personal" aria-hidden="true"></span>
                             <span class="nav-item__label">Personnel</span>
                         </div>
-                        <span class="nav-item__count">1</span>
+                        <span class="nav-item__count" data-count="personal"></span>
                     </button>
                 </li>
             </ul>
@@ -118,7 +124,7 @@
         <div class="toolbar">
             <div class="search">
                 <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/search.svg"/></svg>
-                <input class="search__input" type="search" aria-label="Rechercher une tâche" placeholder="Rechercher une tâche...">
+                <input class="search__input" id="search-input" type="search" aria-label="Rechercher une tâche" placeholder="Rechercher une tâche...">
             </div> 
             <button class="btn btn--primary" type="button" aria-controls="task-modal" data-action="add">
                 <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/plus.svg"/></svg>
@@ -129,7 +135,7 @@
         <h1><span id="task-heading-label">Toutes les tâches</span> (<span data-count="all"></span>)</h1>
 
         <div class="tabs" role="group" aria-label="Filtrer par statut">
-            <button class="tabs__tab tabs__tab--active" type="button" aria-pressed="true" data-status="all">Toutes</button>
+            <button class="tabs__tab" type="button" aria-pressed="true" data-status="all">Toutes</button>
             <button class="tabs__tab" type="button" aria-pressed="false" data-status="todo">À faire</button>
             <button class="tabs__tab" type="button" aria-pressed="false" data-status="done">Terminées</button>
         </div>
@@ -254,7 +260,7 @@
                 <input class="switch__input" type="checkbox" role="switch" checked>
                 <span class="switch__track"></span>
             </label>
-            <button class="btn btn--secondary" type="button">Réinitialiser les tâches d'exemple</button>
+            <button id="deleteTasks" class="btn btn--secondary" type="button">Supprimer les tâches terminées</button>
             <button class="btn btn--primary" type="button" data-action="close">Fermer</button>
         </div>
     </dialog>

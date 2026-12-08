@@ -32,7 +32,7 @@
     background: var(--color-surface-muted);
 }
 
-.tabs__tab--active{
+.tabs__tab[aria-pressed="true"]{
     background: var(--color-action);
     color: var(--color-on-action);
 }
@@ -67,7 +67,7 @@
 .nav-item:hover{
     background: var(--color-bg);
 }
-.nav-item--active{
+button[aria-pressed="true"]{
     color: var(--color-action);
     background: var(--bg-color-cat-work);
     

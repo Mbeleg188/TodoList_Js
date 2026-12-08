@@ -2,23 +2,50 @@
    1. SELECTEURS
    ====================================== */
 
+const savedTasks = localStorage.getItem('tasks');
+const switchConfirm = document.querySelector('.switch__input');
+const savedConfirmSetting = localStorage.getItem('confirmBeforeDelete');
+if(switchConfirm && savedConfirmSetting !== null){
+  switchConfirm.checked = JSON.parse(savedConfirmSetting);
+}
+// tableau de tâches
+let tasks = savedTasks ? JSON.parse(savedTasks) : [];
 
-// Listes et modales
+
+// Selecteurs de la sidebar
+const sidebar = document.querySelector('#sidebar');
+const btnsControlSidebar = document.querySelectorAll('[popovertarget="sidebar"]');
+
+
+// Listes et modale
 const taskList = document.querySelector('#task-list');
 const taskDialog = document.querySelector('#task-modal');
 const confirmDialog = document.querySelector('#confirm-modal');
 const settingsDialog = document.querySelector('#settings-modal');
+
 const countAllTasks = document.querySelectorAll('span[data-count="all"]');
 const countDoneTasks = document.querySelectorAll('span[data-count="done"]');
-const countTodoTasks = document.querySelectorAll('span[data-count="todo"]');
-//ajout
+const countTodoTasks = document.querySelector('span[data-count="todo"]');
+
+const countTodoWork = document.querySelector('span[data-count="work"]');
+const countTodoHome = document.querySelector('span[data-count="home"]');
+const countTodoPersonal = document.querySelector('span[data-count="personal"]');
+
+//Gestion des aria-pressed sur les boutons de filtres
+const tabsStatus = document.querySelectorAll('[data-status]');
+const btnsCategories = document.querySelectorAll('[data-category]');
+
 
 //Boutons d'actions principaux
 const addTaskBtn = document.querySelector('button[data-action="add"]');
 const closeDialogBtn = document.querySelectorAll('button[data-action="close"]');
+const closeCategoryBtn = document.querySelector('.slidebar__categories button[data-action="close"]');
 const settingsBtns = document.querySelectorAll('button[data-action="open-settings"]');
-
 const confirmDeleteBtn = confirmDialog?.querySelector('button[data-action="confirm-delete"]');
+const btnDeleteTasks = document.querySelector('#deleteTasks');
+
+const categoryDiv = document.querySelector('.slidebar__categories');
+
 
 //Element du formulaire
 const modalForm = document.querySelector('#modal-form');
@@ -29,19 +56,34 @@ const taskTitleError = document.querySelector('#task-title-error');
 const taskDialogTitle = document.querySelector('#task-modal-title');
 const submitTaskBtn = modalForm.querySelector('button[type="submit"]');
 
+const inputSearch = document.querySelector('#search-input');
+
 
 /* ======================================
    2. Variables d'état
    ====================================== */
 let taskToEdit = null;
 let taskToDelete = null;
+let currentSatus = 'all';
+let currentCategories = null;
+let currentSearch = '';
 
-//ajout
+
+
+const categories = ['travail', 'personnel', 'maison'];
+
+
+// Tableau des modales à fermer avec le Backdrop
+const modalCloseByBackdrop = [taskDialog, confirmDialog, settingsDialog];
 
 
 /* ==========================================================================
    3. FONCTIONS (Les actions réutilisables)
    ========================================================================== */
+
+function saveTasks(){
+  localStorage.setItem('tasks', JSON.stringify(tasks))
+}
 
 // fonction qui réinitialiser tout le formulaire, ainsi que l'erreur
 function resetModal() {
@@ -52,18 +94,15 @@ function resetModal() {
   submitTaskBtn.textContent = 'Ajouter'
 }
 
-// Fonction de création de li 
-function createTaskElement(title, category, date){
+//Fonction de création d'un li
+function createTaskElement({id, title, category, date, done}){
   const li = document.createElement('li');
   li.classList.add('task');
-
-  li.dataset.title = title;
-  li.dataset.category = category;
-  li.dataset.date = date;
+  li.dataset.id = id;
 
   li.innerHTML = `
       <label class="task__title">
-          <input class="task__check" type="checkbox">
+          <input class="task__check" type="checkbox" ${done ? 'checked' : ''}>
           <span>${title}</span>
       </label>
       <div class="task__meta">
@@ -85,46 +124,82 @@ function createTaskElement(title, category, date){
   return li;
 }
 
-function updateTaskElement(task, title, category, date){
-  taskToEdit.dataset.title = title;
-  taskToEdit.dataset.category = category;
-  taskToEdit.dataset.date = date;
-
-  // 2. Mettre à jour le titre dans le DOM (sans écraser la checkbox)
-  const titleSpan = task.querySelector('.task__title span');
-  if (titleSpan) titleSpan.textContent = title;
-
-   // 3. Mettre à jour le badge de catégorie
-  const badge = task.querySelector('.badge');
-  if (badge) {
-    badge.className = `badge badge--${category}`;
-    badge.textContent = category;
-  }
-
-  // 4. Mettre à jour la date (attribut datetime + texte après le SVG)
-  const timeEl = task.querySelector('time');
-  if (timeEl) {
-    timeEl.setAttribute('datetime', date);
-    timeEl.innerHTML = `
-      <svg class="icon" width="24" height="24" aria-hidden="true"><use href="./assets/icons/calendar.svg"/></svg>
-      ${date}
-    `;
-  }
-
-  // 5. Mettre à jour l'accessibilité (aria-label) des boutons
-  const editBtn = task.querySelector('button[data-action="edit"]');
-  const deleteBtn = task.querySelector('button[data-action="delete"]');
-  if (editBtn) editBtn.setAttribute('aria-label', `Modifier : ${title}`);
-  if (deleteBtn) deleteBtn.setAttribute('aria-label', `Supprimer : ${title}`);
+//Ajout d'une nouvelle tâche
+function addTask(title, category, date){
+    const newTask = {
+      id: Date.now(),
+      title: title,
+      category: category,
+      date: date,
+      done: false
+    };
+    tasks.unshift(newTask);
+    saveTasks();
+    renderTasks();
 }
 
+//Affichage des tâches
+function renderTasks(){
+  taskList.innerHTML = '';
+  
+  const filteredTasks = tasks.filter(tache => {
+    const matchSatus = 
+      currentSatus === 'all' ||
+      (currentSatus === 'done' && tache.done) ||
+      (currentSatus === 'todo' && !tache.done);
+
+    const matchCategories = 
+      currentCategories === null || 
+      currentCategories === tache.category;
+
+    const matchSearch = 
+      tache.title.toLowerCase().includes(currentSearch);
+
+    return matchSatus && matchCategories && matchSearch ;
+  });
+
+  if(filteredTasks.length === 0){
+    updateEmptyState();
+  }else{
+    filteredTasks.forEach(tache => {
+      const li = createTaskElement(tache);
+      taskList.append(li);
+    });
+  }
+  updateTaskCount();
+  updateProgress();
+}
+renderTasks();
+
+function updateTask(idToEdit , title, category, date){
+
+  const task = tasks.find((tache) => tache.id === idToEdit );
+
+  if (task) {
+    task.title = title;
+    task.category = category;
+    task.date = date;
+  }
+  saveTasks();
+  renderTasks();
+}
+function deleteTask(){
+  tasks = tasks.filter(tache => tache.done === true);
+  saveTasks()
+  renderTasks();
+}
+
+//Supprimer les tâches completes
+function clearCompletedTasks(){
+  tasks = tasks.filter(task => !task.done);
+  settingsDialog.close();
+  saveTasks();
+  renderTasks();
+}
+
+// Fonction qui affiche un texte lorsque aucune tâche n'est présente dans la liste 
 function updateEmptyState() {
   const emptyState = taskList.querySelector('.task-list__div');
-
-  if (taskList.querySelector('li')) {
-    emptyState?.remove();
-    return;
-  }
 
   if (!emptyState) {
     const div = document.createElement('div');
@@ -137,65 +212,80 @@ function updateEmptyState() {
     taskList.prepend(div);
   }
 }
-updateEmptyState();
 
 function updateTaskCount(){
-  const allTasks = taskList.querySelectorAll('li.task').length;
-  const allTasksDone = taskList.querySelectorAll('li.task .task__check:checked').length;
+  const allTasks = tasks.length;
+  const allTasksDone = tasks.filter(tache => tache.done === true).length;
+  const allTasksTodo = tasks.filter(tache => tache.done === false).length;
 
+  const home = tasks.filter(tache => tache.category === 'maison').length;
+  const personal = tasks.filter(tache => tache.category === 'personnel').length;
+  const work = tasks.filter(tache => tache.category === 'travail').length;
+
+  //Afficher le nombre les tâches
   if(countAllTasks){
     countAllTasks.forEach(span => {
       span.textContent = allTasks;
     });
   }
-
+  //Afficher le nombre de tâches terminées
   if(countDoneTasks){
     countDoneTasks.forEach(span => {
       span.textContent = allTasksDone
     });
   }
-  
-  // if(countTodoTasks){
-  //   countTodoTasks.forEach(span => {
-  //     span.textContent = allTasksTodo;
-  //   });
-  // }
-    
+  //Afficher le nombre de tâches à faire
+  if(countTodoTasks){
+    countTodoTasks.textContent = allTasksTodo
+  }
+
+  if(countTodoWork){
+    countTodoWork.textContent = work;
+  }
+  if(countTodoPersonal){
+    countTodoPersonal.textContent = personal;
+  }
+  if(countTodoHome){
+    countTodoHome.textContent = home;
+  } 
 }
-updateTaskCount();
 
 function updateProgress(){
   const progressBar = document.querySelector('#progress-bar');
   const progressPercent = document.querySelector('#progress-percent');
-  const allTasks = taskList.querySelectorAll('li.task').length;
-  const allTasksDone = taskList.querySelectorAll('li.task .task__check:checked').length;
+
+  const allTasks = tasks.length;
+  const allTasksDone = tasks.filter(tache => tache.done === true).length;
 
   if(allTasks === 0){
     progressBar.value = 0;
     progressBar.max = 100;
     progressPercent.textContent = '0%';
-    return;
+    return
   }
 
   progressBar.value = allTasksDone;
   progressBar.max = allTasks;
-  const percent = Math.round(allTasksDone / allTasks * 100);
+  const percent = Math.round((allTasksDone / allTasks) * 100);
   progressPercent.textContent = `${percent}%`;
-
 }
-updateProgress();
 
-/* ==========================================================================
+//Fonction de recherche
+function searchTasks(){
+  currentSearch = inputSearch.value.toLowerCase().trim();
+  renderTasks();
+}
+
+   /* ==========================================================================
    4. ECOUTEURS D'EVENEMENTS
    ========================================================================== */
 
-taskList?.addEventListener('change', (event) => {
-  // Vérifie si l'élément qui a changé est bien une case à cocher de tâche
-  if (event.target.matches('.task__check')) {
-    updateTaskCount();
-    updateProgress();
-  }
-});
+//Mise à jour de l'accessibilité aria-expanded de la sidebar !!
+sidebar.addEventListener('toggle', (event) => {
+  const isOpen = event.newState === 'open';
+  btnsControlSidebar.forEach(btn => btn.setAttribute('aria-expanded', isOpen));
+})
+
 // Ouverture des modales
 addTaskBtn?.addEventListener('click', () => {
   resetModal();
@@ -208,19 +298,32 @@ settingsBtns.forEach((button) => {
   })
 });
 
+//Suppression des tâches terminées
+btnDeleteTasks.addEventListener('click', clearCompletedTasks);
+
 // Fermeture des modales (annuler, fermer)
 closeDialogBtn?.forEach((button) => {
   button.addEventListener('click', () => {
     const currentDialog = button.closest('dialog');
+    const currentCategory = button.closest('div');
 
     if(currentDialog === taskDialog) resetModal();
     if (currentDialog === confirmDialog) taskToDelete = null;
-    currentDialog.close();
+    if (currentDialog === confirmDialog) taskToDelete = null;
+    if (currentCategory === categoryDiv){
+      closeCategoryBtn.style.display = 'none';
+      currentCategories = null;
+
+      btnsCategories?.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      renderTasks();
+      return
+    } 
+    
+    currentDialog?.close();
   });
 });
 
-// Fermeture des modales par le backdrop
-[taskDialog, confirmDialog, settingsDialog].forEach((dialog) => {
+modalCloseByBackdrop.forEach((dialog) => {
   dialog.addEventListener('click', (event) => {
     if(event.target === dialog){
       if(dialog === taskDialog) resetModal();
@@ -230,39 +333,56 @@ closeDialogBtn?.forEach((button) => {
   });
 });
 
+//Recuperer l'élément entré dans le input du filtre
+inputSearch?.addEventListener('input', searchTasks)
+
 // Délégation d'événements sur la liste (Modifier / Supprimer) 
 taskList?.addEventListener('click', (event) => {
   const editBtn = event.target.closest('button[data-action="edit"]');
   const deleteBtn = event.target.closest('button[data-action="delete"]');
 
   if(editBtn){
-    taskToEdit = editBtn.closest('li');
+    const li = editBtn.closest('li');
+    const id = Number(li.dataset.id);
 
-    // Récupérer les valeurs actuelles de la tâche et remplir le formulaire
-    taskTitle.value = taskToEdit.dataset.title || taskToEdit.querySelector('.task__title').textContent.trim();
-    taskCategory.value = taskToEdit.dataset.category || taskToEdit.querySelector('.badge').textContent.trim();
-    taskDate.value = taskToEdit.dataset.date || taskToEdit.querySelector('time').getAttribute('datetime');
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
 
-    // Adapter l'interface de la modale
+   taskToEdit = id;
+
+   taskTitle.value = task.title; 
+   taskCategory.value = task.category;
+   taskDate.value = task.date; 
+
     taskDialogTitle.textContent = 'Modifier la tâche';
     submitTaskBtn.textContent = 'Enregistrer';
 
     taskDialog?.showModal();
   }
   if(deleteBtn){
-    taskToDelete = deleteBtn.closest('li');
+    const li = deleteBtn.closest('li');
+    taskToDelete = Number(li.dataset.id);
+
+    if(!switchConfirm.checked){
+      deleteTask(taskToDelete);
+      taskToDelete = null; 
+      return
+    }
     confirmDialog?.showModal();
   }
 });
 
-// Confirmation de la suppression dans la modale #confirm-modal
+// --- Masquer l'erreur dès que l'utilisateur tape ---
+taskTitle.addEventListener('input', () => {
+  if(taskTitle.value.trim() !==  ''){
+    taskTitleError.hidden = true;
+  }
+});
+
 confirmDeleteBtn?.addEventListener('click', () => {
   if (taskToDelete) {
-    taskToDelete.remove(); // Supprime l'élément du DOM
-    taskToDelete = null;   // Réinitialise la variable d'état
-    updateEmptyState();
-    updateTaskCount();
-    updateProgress();
+    deleteTask(taskToDelete);
+    taskToDelete = null;  
   }
   confirmDialog?.close();
 });
@@ -279,22 +399,68 @@ modalForm?.addEventListener('submit', (event) => {
   }
 
   if(taskToEdit){
-    updateTaskElement(taskToEdit, titleValue, taskCategory.value, taskDate.value);
+    updateTask(taskToEdit, titleValue, taskCategory.value, taskDate.value);
   }else{
-    // Mode AJOUT : on crée une nouvelle tâche et on l'ajoute en haut de la liste
-    const newTask = createTaskElement(titleValue, taskCategory.value, taskDate.value);
-    taskList.prepend(newTask);
-    updateEmptyState();
-    updateTaskCount();
-    updateProgress();
+    addTask(titleValue, taskCategory.value, taskDate.value);
   }
   resetModal();
   taskDialog.close();
 });
 
-// --- Masquer l'erreur dès que l'utilisateur tape ---
-taskTitle.addEventListener('input', () => {
-  if(taskTitle.value.trim() !==  ''){
-    taskTitleError.hidden = true;
+taskList?.addEventListener('change', (event) => {
+  if(event.target.matches('.task__check')){
+    const li = event.target.closest('li');
+    const id = Number(li.dataset.id);
+
+    const task = tasks.find(t => t.id === id);
+
+    if(task){
+      task.done = !task.done;
+      renderTasks();
+    }
   }
-})
+   saveTasks(); 
+});
+
+switchConfirm?.addEventListener('change', () => {
+  localStorage.setItem('confirmBeforeDelete', JSON.stringify(switchConfirm.checked))
+  
+});
+
+btnsCategories?.forEach(btn => {
+  btn.addEventListener('click', () => {
+
+    const clickedCategory = btn.dataset.category;
+
+    if(currentCategories === clickedCategory){
+      currentCategories = null;
+      closeCategoryBtn.style.display = 'none';
+
+    }else{
+      currentCategories = clickedCategory;
+      closeCategoryBtn.style.display = 'flex';
+    }
+
+    btnsCategories.forEach(b => {
+      const isMatch = b.dataset.category === currentCategories;
+      b.setAttribute('aria-pressed', String(isMatch));
+    });
+
+    renderTasks();
+  });
+  
+});
+
+tabsStatus?.forEach(tab => {
+
+  tab.addEventListener('click', () => {
+    currentSatus = tab.dataset.status;
+    tabsStatus.forEach(t => 
+    {
+      const isMatch = t.dataset.status === currentSatus;
+      t.setAttribute('aria-pressed', String(isMatch));
+    }
+    );
+    renderTasks();
+  })
+});

@@ -52,10 +52,20 @@
 .sidebar__section{
     padding: var(--space-2);
 }
-.sidebar__title{
+.slidebar__categories{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--space-2);
+}
+.slidebar__categories button{
+    display: none;
+
+}
+/*
+ .sidebar__title{
     padding-inline: var(--space-2);
     margin-bottom: var(--space-1);
-}
+} */
 .sidebar__list{
     display: flex;
     flex-direction: column;

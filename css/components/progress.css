@@ -11,6 +11,8 @@ progress{
     margin-inline: 1rem;
     width: 100%;
 }
-progress::-webkit-progress-bar{
+progress::-webkit-progress-value{
+    color: black;
     transition: width 0.3s ease;
 }
+
