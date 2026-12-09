@@ -58,10 +58,9 @@ h1{
     margin-block: var(--space-4);
 }
 
-/* dialog::backdrop {
-    background-color: rgba(0, 0, 0, 0.5); 
-    backdrop-filter: blur(4px); 
-} */
+button:hover{
+    cursor : pointer;
+}
 
 @media (min-width: 768px) {
     body {

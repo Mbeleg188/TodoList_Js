@@ -12,6 +12,7 @@
     border:2px solid var(--color-border);
     border-radius: var(--radius-md);
 }
+
 @media (min-width: 768px) {
     .field{
         row-gap: var(--space-2);

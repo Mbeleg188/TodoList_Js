@@ -14,7 +14,8 @@
 
 @media (min-width: 768px) {
     .content{
-        width: 100vw;
+        flex: 1;
+        min-width: 0;
         padding: var(--space-6) var(--space-6);
     }
     .toolbar{

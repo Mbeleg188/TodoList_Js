@@ -15,8 +15,12 @@
 .btn{ 
     background: var(--color-action);
 }
+
 .toolbar .btn--primary{
     width: 100%;
+}
+.toolbar .btn--primary:hover{
+    background-color: var(--color-action-hover);
 }
 .btn--primary{
     display: flex;

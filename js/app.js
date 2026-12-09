@@ -1,53 +1,28 @@
 /* ======================================
-   1. SELECTEURS
+   1. SELECTEURS DOM
    ====================================== */
 
-const savedTasks = localStorage.getItem('tasks');
-const switchConfirm = document.querySelector('.switch__input');
-const savedConfirmSetting = localStorage.getItem('confirmBeforeDelete');
-if(switchConfirm && savedConfirmSetting !== null){
-  switchConfirm.checked = JSON.parse(savedConfirmSetting);
-}
-// tableau de tâches
-let tasks = savedTasks ? JSON.parse(savedTasks) : [];
-
-
-// Selecteurs de la sidebar
+// Sidebar et filtres
 const sidebar = document.querySelector('#sidebar');
 const btnsControlSidebar = document.querySelectorAll('[popovertarget="sidebar"]');
+const tabsStatus = document.querySelectorAll('[data-status]');
+const btnsCategories = document.querySelectorAll('[data-category]');
+const categoryDiv = document.querySelector('.slidebar__categories');
+const closeCategoryBtn = document.querySelector('.slidebar__categories button[data-action="close"]');
 
-
-// Listes et modale
+// Liste, compteurs et progression
 const taskList = document.querySelector('#task-list');
-const taskDialog = document.querySelector('#task-modal');
-const confirmDialog = document.querySelector('#confirm-modal');
-const settingsDialog = document.querySelector('#settings-modal');
-
 const countAllTasks = document.querySelectorAll('span[data-count="all"]');
 const countDoneTasks = document.querySelectorAll('span[data-count="done"]');
 const countTodoTasks = document.querySelector('span[data-count="todo"]');
-
 const countTodoWork = document.querySelector('span[data-count="work"]');
 const countTodoHome = document.querySelector('span[data-count="home"]');
 const countTodoPersonal = document.querySelector('span[data-count="personal"]');
 
-//Gestion des aria-pressed sur les boutons de filtres
-const tabsStatus = document.querySelectorAll('[data-status]');
-const btnsCategories = document.querySelectorAll('[data-category]');
-
-
-//Boutons d'actions principaux
-const addTaskBtn = document.querySelector('button[data-action="add"]');
-const closeDialogBtn = document.querySelectorAll('button[data-action="close"]');
-const closeCategoryBtn = document.querySelector('.slidebar__categories button[data-action="close"]');
-const settingsBtns = document.querySelectorAll('button[data-action="open-settings"]');
-const confirmDeleteBtn = confirmDialog?.querySelector('button[data-action="confirm-delete"]');
-const btnDeleteTasks = document.querySelector('#deleteTasks');
-
-const categoryDiv = document.querySelector('.slidebar__categories');
-
-
-//Element du formulaire
+// Modales et formulaire
+const taskDialog = document.querySelector('#task-modal');
+const confirmDialog = document.querySelector('#confirm-modal');
+const settingsDialog = document.querySelector('#settings-modal');
 const modalForm = document.querySelector('#modal-form');
 const taskTitle = document.querySelector('#task-title');
 const taskCategory = document.querySelector('#task-category');
@@ -56,45 +31,46 @@ const taskTitleError = document.querySelector('#task-title-error');
 const taskDialogTitle = document.querySelector('#task-modal-title');
 const submitTaskBtn = modalForm.querySelector('button[type="submit"]');
 
+// Boutons et recherche
+const addTaskBtn = document.querySelector('button[data-action="add"]');
+const closeDialogBtn = document.querySelectorAll('button[data-action="close"]');
+const settingsBtns = document.querySelectorAll('button[data-action="open-settings"]');
+const confirmDeleteBtn = confirmDialog?.querySelector('button[data-action="confirm-delete"]');
+const btnDeleteTasks = document.querySelector('#deleteTasks');
+const switchConfirm = document.querySelector('.switch__input');
 const inputSearch = document.querySelector('#search-input');
 
-
 /* ======================================
-   2. Variables d'état
+   2. ÉTAT DE L'APPLICATION
    ====================================== */
+
+const savedTasks = localStorage.getItem('tasks');
+const savedConfirmSetting = localStorage.getItem('confirmBeforeDelete');
+if(switchConfirm && savedConfirmSetting !== null){
+  switchConfirm.checked = JSON.parse(savedConfirmSetting);
+}
+let tasks = savedTasks ? JSON.parse(savedTasks) : [];
+
 let taskToEdit = null;
 let taskToDelete = null;
 let currentSatus = 'all';
 let currentCategories = null;
 let currentSearch = '';
 
-
-
 const categories = ['travail', 'personnel', 'maison'];
-
-
-// Tableau des modales à fermer avec le Backdrop
 const modalCloseByBackdrop = [taskDialog, confirmDialog, settingsDialog];
 
 
 /* ==========================================================================
-   3. FONCTIONS (Les actions réutilisables)
+   3. FONCTIONS
    ========================================================================== */
 
+// Persistance
 function saveTasks(){
   localStorage.setItem('tasks', JSON.stringify(tasks))
 }
 
-// fonction qui réinitialiser tout le formulaire, ainsi que l'erreur
-function resetModal() {
-  modalForm.reset();  
-  taskTitleError.hidden = true; 
-  taskToEdit = null;
-  taskDialogTitle.textContent = 'Ajouter une tâche';
-  submitTaskBtn.textContent = 'Ajouter'
-}
-
-//Fonction de création d'un li
+// Affichage
 function createTaskElement({id, title, category, date, done}){
   const li = document.createElement('li');
   li.classList.add('task');
@@ -124,21 +100,6 @@ function createTaskElement({id, title, category, date, done}){
   return li;
 }
 
-//Ajout d'une nouvelle tâche
-function addTask(title, category, date){
-    const newTask = {
-      id: Date.now(),
-      title: title,
-      category: category,
-      date: date,
-      done: false
-    };
-    tasks.unshift(newTask);
-    saveTasks();
-    renderTasks();
-}
-
-//Affichage des tâches
 function renderTasks(){
   taskList.innerHTML = '';
   
@@ -169,35 +130,7 @@ function renderTasks(){
   updateTaskCount();
   updateProgress();
 }
-renderTasks();
 
-function updateTask(idToEdit , title, category, date){
-
-  const task = tasks.find((tache) => tache.id === idToEdit );
-
-  if (task) {
-    task.title = title;
-    task.category = category;
-    task.date = date;
-  }
-  saveTasks();
-  renderTasks();
-}
-function deleteTask(){
-  tasks = tasks.filter(tache => tache.done === true);
-  saveTasks()
-  renderTasks();
-}
-
-//Supprimer les tâches completes
-function clearCompletedTasks(){
-  tasks = tasks.filter(task => !task.done);
-  settingsDialog.close();
-  saveTasks();
-  renderTasks();
-}
-
-// Fonction qui affiche un texte lorsque aucune tâche n'est présente dans la liste 
 function updateEmptyState() {
   const emptyState = taskList.querySelector('.task-list__div');
 
@@ -270,22 +203,88 @@ function updateProgress(){
   progressPercent.textContent = `${percent}%`;
 }
 
-//Fonction de recherche
+// Actions sur les tâches
+function addTask(title, category, date){
+    const newTask = {
+      id: Date.now(),
+      title: title,
+      category: category,
+      date: date,
+      done: false
+    };
+    tasks.unshift(newTask);
+    saveTasks();
+    renderTasks();
+}
+
+function updateTask(idToEdit , title, category, date){
+
+  const task = tasks.find((tache) => tache.id === idToEdit );
+
+  if (task) {
+    task.title = title;
+    task.category = category;
+    task.date = date;
+  }
+  saveTasks();
+  renderTasks();
+}
+
+function deleteTask(){
+  tasks = tasks.filter(tache => tache.done === true);
+  saveTasks()
+  renderTasks();
+}
+
+function clearCompletedTasks(){
+  tasks = tasks.filter(task => !task.done);
+  settingsDialog.close();
+  saveTasks();
+  renderTasks();
+}
+
+// Formulaire et recherche
+function resetModal() {
+  modalForm.reset();
+  taskTitleError.hidden = true;
+  taskToEdit = null;
+  taskDialogTitle.textContent = 'Ajouter une tâche';
+  submitTaskBtn.textContent = 'Ajouter'
+}
+
 function searchTasks(){
   currentSearch = inputSearch.value.toLowerCase().trim();
   renderTasks();
 }
 
+// Affichage initial, avant l'enregistrement des écouteurs
+renderTasks();
+
+//Fonction qui change la change l'affige de la sidebar lorsqu'on passe de mobile à desktop et vice-versa
+const desktopSidebar = window.matchMedia('(min-width:778px)');
+function syncSidebar() {
+  if (desktopSidebar.matches) {
+    sidebar?.removeAttribute('popover');
+  } else {
+    sidebar?.setAttribute('popover', 'auto');
+  }
+}
+syncSidebar();
+
    /* ==========================================================================
-   4. ECOUTEURS D'EVENEMENTS
+   4. ÉCOUTEURS D'ÉVÉNEMENTS
    ========================================================================== */
 
+// Sidebar
 //Mise à jour de l'accessibilité aria-expanded de la sidebar !!
 sidebar.addEventListener('toggle', (event) => {
   const isOpen = event.newState === 'open';
   btnsControlSidebar.forEach(btn => btn.setAttribute('aria-expanded', isOpen));
-})
+});
 
+desktopSidebar.addEventListener('change', syncSidebar)
+
+// Modales et suppression
 // Ouverture des modales
 addTaskBtn?.addEventListener('click', () => {
   resetModal();
@@ -333,6 +332,7 @@ modalCloseByBackdrop.forEach((dialog) => {
   });
 });
 
+// Recherche et interactions avec la liste
 //Recuperer l'élément entré dans le input du filtre
 inputSearch?.addEventListener('input', searchTasks)
 
@@ -372,6 +372,7 @@ taskList?.addEventListener('click', (event) => {
   }
 });
 
+// Formulaire
 // --- Masquer l'erreur dès que l'utilisateur tape ---
 taskTitle.addEventListener('input', () => {
   if(taskTitle.value.trim() !==  ''){
@@ -407,6 +408,7 @@ modalForm?.addEventListener('submit', (event) => {
   taskDialog.close();
 });
 
+// Statut, préférences et filtres
 taskList?.addEventListener('change', (event) => {
   if(event.target.matches('.task__check')){
     const li = event.target.closest('li');

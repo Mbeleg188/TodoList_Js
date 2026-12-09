@@ -61,11 +61,7 @@
     display: none;
 
 }
-/*
- .sidebar__title{
-    padding-inline: var(--space-2);
-    margin-bottom: var(--space-1);
-} */
+
 .sidebar__list{
     display: flex;
     flex-direction: column;
@@ -76,17 +72,15 @@
 }
 
 @media (min-width: 768px) {
-    body:has(.open)::before {
-        content: none; /* Supprime complètement l'overlay */
-    }
     .sidebar{
-        position: static;  
+        position: static;
+        inset: auto;
+        margin: 0;
+        transform: none;
     }
 }
 
 @media (min-width: 1024px) {
-    .sidebar{
-        width: 330px;
-    }
+    
 }
 
