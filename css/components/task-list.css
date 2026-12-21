@@ -1,10 +1,12 @@
-@import url(./base/variables.css);
-
-.task-list__div {
-    padding-block: var( --space-7);
-    padding-inline: var( --space-5);
+.task-list {
+    margin-top: var(--space-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
 }
-.task-list__div p{
+.task-list__empty {
+    padding: var(--space-7) var(--space-5);
     text-align: center;
     color: var(--color-text-muted);
 }

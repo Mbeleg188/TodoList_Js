@@ -1,56 +1,45 @@
-@import url(../base/variables.css);
-
-.switch{
+/* Interrupteur : la vraie case reste dans le DOM (accessible au clavier), seule la piste est dessinée */
+.switch {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-7);
-    cursor: pointer;
+    gap: var(--space-5);
     width: 100%;
+    cursor: pointer;
 }
-
-/* 2. On cache COMPLÈTEMENT le vrai carré moche de la checkbox */
 .switch__input {
     position: absolute;
     width: 1px;
     height: 1px;
-    padding: 0;
     margin: -1px;
+    padding: 0;
     overflow: hidden;
-    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
     border: 0;
 }
-/* 3. La glissière (le fond ovale du bouton) - PAR DÉFAUT GRIS (Désactivé) */
 .switch__track {
     position: relative;
-    display: inline-block;
-    width: 48px;  /* Largeur de l'ovale */
-    height: 26px; /* Hauteur de l'ovale */
-    flex-shrink: 0;
-    background-color: #d1d5db; /* Gris quand c'est désactivé */
-    border-radius: 999px; /* Bord hyper ovale */
-    transition: background-color 0.5s ease;
+    flex: none;
+    width: 3rem;
+    height: 1.625rem;
+    border-radius: var(--radius-full);
+    background: var(--color-border-strong);
+    transition: background-color var(--transition-base);
 }
-
-/* 4. Le petit cercle blanc à l'intérieur - PAR DÉFAUT À GAUCHE (Désactivé) */
 .switch__track::before {
     content: "";
     position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 20px;
-    height: 20px;
-    background-color: white;
-    border-radius: 50%; /* Cercle parfait */
-    transition: transform 0.3s ease-in-out /* Animation fluide */
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: #FFFFFF;
+    transition: transform var(--transition-base);
 }
-
-/* Si l'input est coché, on cible la glissière (+) pour la mettre en BLEU */
-.switch__input:checked + .switch__track {
-    background-color: #3b82f6; /* Bleu quand c'est activé */
-}
-
-/* Si l'input est coché, on cible le cercle (::before) de la glissière pour le déplacer à DROITE */
-.switch__input:checked + .switch__track::before {
-    transform: translateX(22px); /* Déplace le rond blanc vers la droite de 22px */
+.switch__input:checked + .switch__track { background: var(--color-action); }
+.switch__input:checked + .switch__track::before { transform: translateX(1.375rem); }
+.switch__input:focus-visible + .switch__track {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
 }

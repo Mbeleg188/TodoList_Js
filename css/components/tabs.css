@@ -1,6 +1,18 @@
-@import url(../base/variables.css);
-
 .tabs{
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-2);
+}
+.tabs__tab {
+    min-height: var(--tap-target);
+    padding-inline: var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-muted);
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-medium);
+    transition: background-color var(--transition-base);
+}
+.tabs__tab[aria-pressed="true"] {
+    background: var(--color-action);
+    color: var(--color-on-action);
 }

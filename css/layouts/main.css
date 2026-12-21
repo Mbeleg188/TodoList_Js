@@ -1,31 +1,24 @@
-@import url(../base/variables.css);
-
 .content{
     padding: var(--space-2) var(--space-4);
     padding-bottom: calc(5rem + env(safe-area-inset-bottom));
 }
-.task-list{
-    background: var(--color-surface);
-    border-color: var(--color-border);
-    border-radius: var( --radius-lg);
-    margin-top: var(--space-4);
+.content__title {
+    margin-block: var(--space-4);
 }
-
 
 @media (min-width: 768px) {
-    .content{
+    body {
+        display: flex;
+        align-items: flex-start;
+    }
+    .content {
         flex: 1;
         min-width: 0;
-        padding: var(--space-6) var(--space-6);
-    }
-    .toolbar{
-        display: flex !important;
+        max-width: var(--content-max-width);
+        margin-inline: auto;
+        padding: var(--space-6);
     }
 }
-
 @media (min-width: 1024px) {
-    .content{
-        padding: var(--space-7) 3.5rem;
-    }
-    
+    .content { padding: var(--space-7) 3.5rem; }
 }

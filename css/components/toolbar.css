@@ -1,0 +1,11 @@
+.toolbar {
+    display: grid;
+    gap: var(--space-3);
+}
+@media (min-width: 768px) {
+    .toolbar {
+        display: flex;
+        align-items: stretch;
+    }
+    .toolbar .btn { flex: none; }
+}

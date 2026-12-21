@@ -1,18 +1,31 @@
-@import url(../base/variables.css);
-
-.progress{
-    margin-block: var(--space-4) var(--space-7);
+.progress {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    white-space: nowrap;
-    
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-block: var(--space-4) var(--space-7);
+    color: var(--color-text-secondary);
 }
-progress{
-    margin-inline: 1rem;
-    width: 100%;
+.progress__bar {
+    flex-basis: 100%;
+    order: 3;
+    height: 0.5rem;
+    appearance: none;
+    border: none;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    background: var(--color-surface-muted);
 }
-progress::-webkit-progress-value{
-    color: black;
-    transition: width 0.3s ease;
+.progress__bar::-webkit-progress-bar { background: var(--color-surface-muted); }
+.progress__bar::-webkit-progress-value {
+    background: var(--color-action);
+    transition: width 0.5s ease;
 }
+.progress__bar::-moz-progress-bar { background: var(--color-action); }
 
+@media (min-width: 768px) {
+    .progress { flex-wrap: nowrap; justify-content: flex-start; }
+    .progress__bar { flex: 1; flex-basis: auto; order: 0; }
+    .progress__percent { order: 1; }
+}

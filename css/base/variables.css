@@ -1,15 +1,20 @@
 
 :root{
+    color-scheme: light;
+
+
     /* ===== COULEURS : action (la marque) ===== */
     --color-action: #6366F1;          /* bouton principal, onglet actif, case cochée, progression */
     --color-action-hover: #4F46E5;    /* même élément au survol : bouton principal, case cochée */
     --color-action-soft: #EEF2FF;     /* fond léger : élément de menu actif, bouton secondaire */
+    --color-action-text: #4338CA;     /* texte ou icône de la couleur d'action posé sur un fond clair */
     --color-on-action: #FFFFFF;       /* texte posé sur --color-action */
 
     /* ===== COULEURS : danger ===== */
-    --color-danger: #EF4444;          /* fond du bouton « Supprimer », icône corbeille */
-    --color-danger-strong: #DC2626;   /* survol, et petits textes rouges (date en retard, erreur) */
-    --color-danger-soft: #FEE2E2;     /* fond léger au survol de l'icône corbeille */
+    --color-danger: #DC2626;          /* fond du bouton « Supprimer » */
+    --color-danger-hover: #B91C1C;    /* survol */
+    --color-danger-soft: #FEE2E2;     /* fond léger au survol de la corbeille */
+    --color-danger-text: #B91C1C;     /* texte ou icône rouge (corbeille, date en retard, erreur) */
     --color-on-danger: #FFFFFF;       /* texte posé sur --color-danger */
 
     /* ===== COULEURS : texte ===== */
@@ -28,28 +33,30 @@
     --color-border-strong: #D1D5DB;   /* contour des champs de formulaire */
 
     /* ===== COULEURS : catégories ===== */
-    --color-cat-work: #6366F1;
-    --bg-color-cat-work: #efefff;
-    --color-cat-home: #10B981;
-    --bg-color-cat-home: #cff8ea;
-    --color-cat-personal: #F97316;
-    --bg-color-cat-personal: #f1d6c3;
+    --color-cat-travail: #6366F1;
+    --color-cat-travail-bg: #EEF2FF;
+    --color-cat-travail-text: #4338CA;
+    --color-cat-maison: #10B981;
+    --color-cat-maison-bg: #D1FAE5;
+    --color-cat-maison-text: #047857;
+    --color-cat-personnel: #F97316;
+    --color-cat-personnel-bg: #FFEDD5;
+    --color-cat-personnel-text: #C2410C;
 
     /* ===== TYPOGRAPHIE ===== */
     --font-family-base: "Inter", system-ui, sans-serif;
-    --text-xs: 0.75rem;     /* 12 px : légendes, badges */
+    --text-xs: 0.75rem;     /* 12 px : badges */
     --text-sm: 0.875rem;    /* 14 px : dates, petits textes */
     --text-md: 1rem;        /* 16 px : texte courant */
     --text-lg: 1.125rem;    /* 18 px : titre de liste sur mobile */
-    --text-xl: 1.5rem;      /* 24 px : titre de liste sur desktop, titre de modale */
-    --text-2xl: 2rem;       /* 32 px : grand titre de marque */
+    --text-xl: 1.5rem;      /* 24 px : titre de modale */
+    --text-2xl: 2rem;       /* 32 px : titre de page sur desktop */
     --font-weight-regular: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --leading-tight: 1.25;  /* hauteur de ligne des titres */
     --leading-normal: 1.5;  /* hauteur de ligne du texte courant */
-    --tracking-tight: -0.01em; /* espacement des lettres, grands titres uniquement */
     
     /* ===== ESPACEMENTS (base 4 px) ===== */
     --space-1: 0.25rem;     /* 4 px */
@@ -69,38 +76,49 @@
     
     /* ===== OMBRES ===== */
     --shadow-modal: 0 8px 24px rgba(17, 24, 39, 0.12);
-    --shadow-focus: 0 0 0 3px rgba(99, 102, 241, 0.25); /* anneau de focus clavier */
     
     /* ===== TAILLES ET LAYOUT ===== */
-    --tap-target: 2.75rem;          /* 44 px : taille minimale d'une zone cliquable */
-    --icon-size: 1.5rem;            /* 24 px */
-    --sidebar-width-tablet: 13rem;  /* 208 px */
-    --sidebar-width-desktop: 15.5rem; /* 248 px */
-    --content-max-width: 68.75rem; 
+    --tap-target: 2.75rem;            /* 44 px : taille minimale d'une zone cliquable */
+    --icon-size: 1.5rem;              /* 24 px */
+    --sidebar-width: 15.5rem;         /* 248 px */
+    --content-max-width: 68.75rem;    /* 1100 px */
+    --transition-base: 150ms ease;
 
     /* ===== PLANS D'EMPILEMENT ===== */
-    --z-sidebar-backdrop: 10;
-    --z-sidebar: 20;
-    --z-dialog-backdrop: 30;
-    --z-dialog: 40;
+     --z-topbar: 5;
+    --z-bottom-nav: 5;
+}
+/* ===== THÈME SOMBRE : mêmes rôles, autres valeurs ===== */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-action-hover: #6B67F6;
+    --color-action-soft: #24264F;
+    --color-action-text: #A5B4FC;
+
+    --color-danger-hover: #EF4444;
+    --color-danger-soft: #3B1A1D;
+    --color-danger-text: #F87171;
+
+    --color-text: #F3F4F6;
+    --color-text-secondary: #D1D5DB;
+    --color-text-muted: #9CA3AF;
+
+    --color-bg: #0F1117;
+    --color-surface: #171A23;
+    --color-surface-muted: #222737;
+    --color-overlay: rgba(0, 0, 0, 0.65);
+
+    --color-border: #2A2F3C;
+    --color-border-strong: #3F4658;
+
+    --color-cat-travail-bg: #26285A;
+    --color-cat-travail-text: #A5B4FC;
+    --color-cat-maison-bg: #0F3D2E;
+    --color-cat-maison-text: #6EE7B7;
+    --color-cat-personnel-bg: #4A2410;
+    --color-cat-personnel-text: #FDBA74;
+
+    --shadow-modal: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
-
-
-:root{
-    --p:#6366F1;
-    --ph:#4F46E5;
-    --pt:#EEF2FF;
-    --er:#EF4444;
-    --erx:#DC2626;
-    --bg:#F5F7FB;
-    --sf:#fff;
-    --tx:#111827;
-    --g7:#374151;
-    --mu:#6B7280;
-    --g3:#D1D5DB;
-    --g1:#F3F4F6;
-    --ln:#E5E7EB;
-    --sh:0 8px 24px rgba(17,24,39,.12)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1117;--sf:#171A23;--tx:#F3F4F6;--g7:#D1D5DB;--mu:#9CA3AF;--g3:#3A4050;--g1:#1F2330;--ln:#2A2F3C;--pt:#242650;--erx:#F87171;--sh:0 8px 24px rgba(0,0,0,.5);color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0F1117;--sf:#171A23;--tx:#F3F4F6;--g7:#D1D5DB;--mu:#9CA3AF;--g3:#3A4050;--g1:#1F2330;--ln:#2A2F3C;--pt:#242650;--erx:#F87171;--sh:0 8px 24px rgba(0,0,0,.5);color-scheme:dark}
