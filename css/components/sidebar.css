@@ -29,6 +29,7 @@
     .sidebar:popover-open { transform: translateX(-100%); }
 }
 .sidebar::backdrop {
+    pointer-events: none;
     background-color: var(--color-overlay);
     opacity: 0;
     transition: opacity 0.3s ease, display 0.3s allow-discrete, overlay 0.3s allow-discrete;

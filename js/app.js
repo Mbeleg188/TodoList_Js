@@ -1,7 +1,7 @@
 // js/app.js
 import { loadConfirmSetting, saveConfirmSetting, saveTheme } from './storage.js';
 import { getTasks, getFilteredTasks, addTask, updateTask, toggleTask, deleteTask, clearCompletedTasks } from './tasks.js';
-import { renderTasks, getTodayString } from './ui.js';
+import { renderTasks, getTodayString, updateFilterTitle  } from './ui.js';
 import { initTheme, applyTheme } from './theme.js';
 
 /* ======================================
@@ -9,6 +9,8 @@ import { initTheme, applyTheme } from './theme.js';
    ====================================== */
 // Sidebar & Filtres
 const sidebar = document.querySelector('#sidebar');
+const mainContent = document.querySelector('main');
+const headerContent = document.querySelector('header');
 const btnsControlSidebar = document.querySelectorAll('[popovertarget="sidebar"]');
 const tabsStatus = document.querySelectorAll('[data-status]');
 const btnsCategories = document.querySelectorAll('[data-category]');
@@ -55,6 +57,7 @@ function refreshUI(){
   const allTask = getTasks();
   const filtered = getFilteredTasks(currentStatus, currentCategory, currentSearch);
   renderTasks(allTask, filtered);
+  updateFilterTitle(currentStatus, currentCategory, filtered.length);
 }
 function resetModal() {
   modalForm.reset();
@@ -69,12 +72,12 @@ const desktopSidebar = window.matchMedia('(min-width: 768px)');
 function syncSidebar() {
   if (desktopSidebar.matches) {
     sidebar?.removeAttribute('popover');
+    if (mainContent) mainContent.inert = false;
+    if (headerContent) headerContent.inert = false;
   } else {
-    sidebar?.setAttribute('popover', 'auto');
+    sidebar?.setAttribute('popover', 'manual');
   }
 }
-
-
 
 /* ======================================
    4. INITIALISATION AU DÉMARRAGE
@@ -91,10 +94,40 @@ refreshUI();
 
 // --- Sidebar ---
 desktopSidebar.addEventListener('change', syncSidebar);
+
 sidebar?.addEventListener('toggle', (event) => {
   const isOpen = event.newState === 'open';
   btnsControlSidebar.forEach(btn => btn.setAttribute('aria-expanded', String(isOpen)));
+
+  if (!desktopSidebar.matches) {
+    if (mainContent) mainContent.inert = isOpen;
+    if (headerContent) headerContent.inert = isOpen;
+  }
 });
+
+document.addEventListener('click', (event) => {
+  if (!desktopSidebar.matches && sidebar?.matches(':popover-open')) {
+    const isClickInsideSidebar = sidebar.contains(event.target);
+    const isClickOnToggleBtn = event.target.closest('[popovertarget="sidebar"]');
+
+    if (!isClickInsideSidebar && !isClickOnToggleBtn) {
+      event.stopPropagation();
+      event.preventDefault();
+      sidebar.hidePopover();
+    }
+  }
+}, true);
+
+
+// Le Bouton « Tâches » de la navigation mobile fait remonter en haut
+document.querySelector('[data-action="scroll-top"]')
+  ?.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
 // --- Ouverture des modales ---
 addTaskBtn?.addEventListener('click', () => {
   resetModal();

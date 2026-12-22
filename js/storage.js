@@ -2,8 +2,7 @@
 
 // Les tâches affichées uniquement lors de la toute première visite
 const DEFAULT_TASKS = [
-  { id: 1, title: "Finaliser la maquette TaskFlow", category: "travail", date: "2026-12-10", done: false },
-  { id: 2, title: "Faire les courses de la semaine", category: "maison", date: "2026-12-12", done: true },
+  
 ];
 
 // 1. Charger les tâches depuis le navigateur
@@ -12,7 +11,8 @@ export function loadTasks(){
         const saved = localStorage.getItem('tasks');
 
         if(saved === null) return [...DEFAULT_TASKS];
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_TASKS];
     }catch(e){
         return [...DEFAULT_TASKS];
     }
@@ -29,12 +29,23 @@ export function saveTasks(tasks){
 
 // 3. Charger et sauvegarder l'option "Confirmer avant suppression"
 export function loadConfirmSetting() {
-  const saved = localStorage.getItem('confirmBeforeDelete');
-  return saved === null ? true : JSON.parse(saved); // Activé par défaut
+  try {
+    const saved = localStorage.getItem('confirmBeforeDelete');
+    if (saved === null) return true;
+
+    const parsed = JSON.parse(saved);
+    return typeof parsed === 'boolean' ? parsed : true;
+  } catch (error) {
+    return true;
+  }
 }
 
 export function saveConfirmSetting(isChecked) {
-  localStorage.setItem('confirmBeforeDelete', JSON.stringify(isChecked));
+  try {
+    localStorage.setItem('confirmBeforeDelete', JSON.stringify(isChecked));
+  } catch (e) {
+    console.warn("Impossible de sauvegarder l'option de confirmation", e);
+  }
 }
 
 // 4. Charger et sauvegarder le thème ('system', 'light' ou 'dark')

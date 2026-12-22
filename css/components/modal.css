@@ -16,7 +16,6 @@
 }
 .modal::backdrop {
     background-color: var(--color-overlay);
-    
 }
 /* Le padding est sur .modal__body, jamais sur le <dialog> :
    un clic sur le dialog lui-même ne peut venir que du fond sombre */
